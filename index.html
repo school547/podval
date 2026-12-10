@@ -47,19 +47,17 @@ h1{font-family:Oswald,Impact,sans-serif;font-weight:600;text-transform:uppercase
 .sm.on{background:var(--ink);color:#fff}
 .in{width:100%;border:1px solid var(--ln);background:#FBFAF8;border-radius:12px;padding:12px;min-height:48px}
 .soft .in{background:#fff}
-.sos{background:#fff;border:1px solid var(--ln);border-radius:16px;margin:0 0 14px;overflow:hidden}
-.sosh{display:flex;align-items:stretch}
-.sost{flex:1;display:flex;align-items:center;gap:10px;border:0;background:none;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
-.sost b{display:block;font-size:15px}.sost small{display:block;font-size:12.5px;color:var(--mut)}
-.sosi{width:28px;height:28px;border-radius:50%;background:#FBE3DF;color:var(--red);font-weight:800;display:grid;place-items:center;flex:none}
-.sosar{margin-left:auto;color:var(--mut);font-size:13px}
-.s112{display:grid;place-items:center;min-width:78px;background:var(--red);color:#fff;font-weight:800;font-size:22px;text-decoration:none;letter-spacing:.02em;font-family:Oswald,sans-serif}
-.sosl{border-top:1px solid var(--ln);padding:6px 8px 10px}
+.sos{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:1px solid var(--ln);border-radius:16px;margin:0 0 14px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.sos b{display:block;font-size:15px}.sos small{display:block;font-size:12.5px;color:var(--mut)}
+.sos:active{background:#FAF9F7}
+.sosi{width:32px;height:32px;border-radius:50%;background:#FBE3DF;display:grid;place-items:center;flex:none;font-size:16px}
+.sosar{margin-left:auto;color:var(--mut);font-size:22px;line-height:1}
+.sosl{padding:0}
 .sosl a{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:10px;text-decoration:none;color:var(--ink)}
 .sosl a:active,.sosl a:hover{background:#F5F3EF}
 .sosl span{width:30px;text-align:center;font-size:18px}.sosl b{flex:1;font-size:15px;font-weight:600}
 .sosl em{font-style:normal;font-weight:800;font-size:16px;color:var(--ink)}
-.sosg{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:8px 8px 2px}
+.sosg{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:14px 8px 2px}
 .sosn{font-size:12.5px;color:var(--mut);margin:6px 8px 0}
 .sosl b small{display:block;font-size:12.5px;font-weight:500;color:var(--mut)}
 .sosl a.guard{background:#F5F3EF;margin-top:4px}
@@ -68,8 +66,9 @@ h1{font-family:Oswald,Impact,sans-serif;font-weight:600;text-transform:uppercase
 .sosn.warn{color:#8A5A21;background:#FBF1E4;border-radius:10px;padding:8px 10px;margin:10px 8px 0}
 .bookb{display:block;margin:16px auto 0;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#D9D5CD;cursor:pointer}
 .bookb small{font-weight:500;color:var(--mut)}
-.sheetbg{position:fixed;inset:0;background:rgba(28,32,42,.45);z-index:40}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;box-shadow:0 -10px 30px rgba(0,0,0,.2);animation:shup .2s ease}
+.sheetbg{position:fixed;inset:0;background:rgba(28,32,42,.45);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:40;animation:bgin .18s ease}
+@keyframes bgin{from{opacity:0}}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;max-height:88vh;overflow:auto;box-shadow:0 -10px 30px rgba(0,0,0,.2);animation:shup .2s ease}
 @keyframes shup{from{transform:translateY(30px);opacity:.4}}
 .shh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.shh b{font-size:18px}
 .shh button{border:0;background:#F1EFEB;border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer}
@@ -103,16 +102,17 @@ textarea.in{min-height:90px;resize:vertical}
 .me{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:11px 14px}
 .me b{display:block}.me small{color:var(--mut)}
 .me button{border:0;background:none;color:var(--blue);font-weight:700;font-size:14px;padding:8px 0}
-.big{display:grid;gap:12px;margin-top:10px}
-.big button{border:0;border-radius:18px;padding:18px;text-align:left;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.big .art{position:absolute;right:10px;top:10px;width:118px;height:98px;opacity:.95}
+.big{display:grid;grid-template-rows:1fr 1fr;gap:14px;margin-top:10px;min-height:max(340px,calc(100svh - 192px))}
+.big button{border:0;border-radius:22px;padding:22px;text-align:left;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.big .art{position:absolute;right:14px;top:16px;width:46%;height:52%;max-width:190px;opacity:.95}
 .big .art svg{width:100%;height:100%}
 .big .d .art{color:#fff}
-.big .bt{display:flex;flex-direction:column;gap:6px;margin-top:auto;max-width:72%}
-.big .bt b{max-width:60%}
+.big .bt{display:flex;flex-direction:column;gap:8px;margin-top:auto;max-width:80%}
+.big .bt b{max-width:70%}
 .big .d{background:var(--ink);color:#fff}.big .o{background:var(--or);color:var(--ink)}
-.big b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:25px;font-weight:600}
-.big small{font-size:14px;opacity:.85}
+.big b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:30px;line-height:1.1;font-weight:600}
+.big small{font-size:15.5px;opacity:.85;line-height:1.35}
+@media(max-height:720px){.big .art{width:36%;height:42%;top:12px}.big b{font-size:25px}.big small{font-size:14px}.big button{padding:18px}}
 .done{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .ring{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;margin-bottom:18px;animation:pop .45s ease}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
@@ -158,20 +158,19 @@ S.t = blankT(); S.r = blankR();
 
 const telShow = t => { const m = String(t).replace(/\D/g, "").match(/^7(\d{3})(\d{3})(\d{2})(\d{2})$/); return m ? `+7 ${m[1]} ${m[2]}-${m[3]}-${m[4]}` : t; };
 function sos() {
-  const open = S.sos, L = A.SOS || [], g = B && B.guard;
-  return `<div class="sos${open ? " open" : ""}"><div class="sosh"><button class="sost" data-a="sos"><span class="sosi">!</span><span><b>Опасно для жизни?</b><small>Сначала позвоните</small></span><span class="sosar">${open ? "▴" : "▾"}</span></button><a class="s112" href="tel:112">112</a></div>
-  ${open ? `<div class="sosl">${L.map(x => `<a href="tel:${x.t}"><span>${x.ic}</span><b>${esc(x.n)}</b><em>${x.show || x.t}</em></a>`).join("")}
-  ${g ? `<a href="tel:${g}" class="guard"><span>🛡</span><b>Охрана здания<small>${esc(B.n)}</small></b><em>${telShow(g)}</em></a>` : ""}
-  ${(A.BOOK || []).length ? `<button class="bookin" data-a="book"><i>📒</i><b>Телефонная книга<small>дежурная часть, участковый, охрана</small></b><span>›</span></button>` : ""}
-  <p class="sosn warn">⚠️ Номер звонящего определяется. Ложный вызов — правонарушение, звоните только по делу.</p></div>` : ""}</div>${bookSheet()}`;
+  return `<button class="sos" data-a="sos"><span class="sosi">📞</span><span><b>Полезные номера</b><small>Скорая, пожарные, полиция, охрана здания</small></span><span class="sosar">›</span></button>${sosSheet()}`;
 }
-function bookBtn() { return (A.BOOK || []).length ? `<button class="bookb" data-a="book">📒 Телефонная книга</button>` : ""; }
-function bookSheet() {
-  if (!S.book) return "";
-  return `<div class="sheetbg" data-a="book"></div><div class="sheet"><div class="shh"><b>Телефонная книга</b><button data-a="book" aria-label="Закрыть">✕</button></div>
-  <p class="sosn warn" style="margin:0 0 8px">⚠️ Номер звонящего определяется. Ложный вызов — правонарушение. Звоните только по делу; если опасно для жизни — 112.</p>
-  <div class="sosl" style="border:0;padding:0">${(A.BOOK || []).map(x => `<a href="tel:${x.t}"><span>☎</span><b>${esc(x.n)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</b><em>${telShow(x.t)}</em></a>`).join("")}
-  ${B && B.guard ? `<a href="tel:${B.guard}"><span>🛡</span><b>Охрана здания<small>${esc(B.n)}</small></b><em>${telShow(B.guard)}</em></a>` : ""}</div></div>`;
+function sosSheet() {
+  if (!S.sos) return "";
+  const row = (ic, n, t, sub, cls) => `<a href="tel:${t}"${cls ? ` class="${cls}"` : ""}><span>${ic}</span><b>${esc(n)}${sub ? `<small>${esc(sub)}</small>` : ""}</b><em>${telShow(t)}</em></a>`;
+  return `<div class="sheetbg" data-a="sos"></div><div class="sheet" role="dialog" aria-modal="true"><div class="shh"><b>Полезные номера</b><button data-a="sos" aria-label="Закрыть">✕</button></div>
+  <p class="sosn">Нажмите на номер — телефон сразу позвонит.</p>
+  <div class="sosl">
+   <div class="sosg">Экстренные службы</div>${(A.SOS || []).map(x => row(x.ic, x.n, x.t)).join("")}
+   ${B && B.guard ? `<div class="sosg">Это здание</div>${row("🛡", "Охрана здания", B.guard, B.n, "guard")}` : ""}
+   ${(A.BOOK || []).length ? `<div class="sosg">Полиция района</div>${A.BOOK.map(x => row("☎", x.n, x.t, x.sub)).join("")}` : ""}
+  </div>
+  <p class="sosn warn">⚠️ Номер звонящего определяется. Ложный вызов — правонарушение, звоните только по делу.</p></div>`;
 }
 function head() { return `<div class="hd"><img src="logo.png" alt=""><div><b>Добрый ассистент 547</b><small>${esc(B.n)} · ${esc(B.a)}</small></div></div>`; }
 function queueNote() { const n = ls.get("pm_queue", []).length; return n ? `<div class="queue">Ждут отправки: ${n}. Уйдут сами, когда появится интернет.</div>` : ""; }
@@ -183,11 +182,10 @@ function scrPick() {
 const ART_DOOR = `<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="22" y="10" width="52" height="82" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M26 14 L58 22 L58 92 L26 88 Z" fill="#D88644" stroke="#D88644" stroke-width="3" stroke-linejoin="round"/><circle cx="51" cy="56" r="3.5" fill="#282E3C"/><path d="M10 92 H108" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M80 74 h10 v9 h10 v9" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="92" cy="30" r="9" fill="none" stroke="currentColor" stroke-width="4"/><path d="M92 39 v22 M92 50 h7 M92 57 h5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`;
 const ART_FIX = `<svg viewBox="0 0 120 100" aria-hidden="true"><g transform="translate(36,8) scale(3.5)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="#282E3C"/><circle cx="4.3" cy="19.7" r=".9" fill="#D88644"/></g><path d="M16 22 l10 8 M10 44 h13 M24 64 l9 -6" stroke="#282E3C" stroke-width="4" stroke-linecap="round"/></svg>`;
 function scrHelp() {
-  return `${head()}${sos()}${queueNote()}<h1>Чем помочь?</h1><div class="big">
+  return `${head()}${sos()}${queueNote()}<div class="big">
   <button class="d" data-a="go" data-v="room"><span class="art">${ART_DOOR}</span><span class="bt"><b>Вход в техпомещение</b><small>Отметиться перед входом: подвал, ИТП, щитовые, крыша</small></span></button>
   <button class="o" data-a="go" data-v="ticket"><span class="art">${ART_FIX}</span><span class="bt"><b>Что-то сломалось</b><small>Сообщить о поломке в этом здании</small></span></button></div>
-  <p class="note" style="margin-top:14px">Отметка нужна, чтобы было известно, кто и когда заходил в техпомещение.</p>
-  ${bookBtn()}`;
+`;
 }
 function scrTicket() {
   const t = S.t, food = t.cat === "Питание";
@@ -318,7 +316,6 @@ document.addEventListener("click", async e => {
   else if (a === "notme") { S.edit = true; r.fio = ""; r.org = ""; }
   else if (a === "go") { S.scr = v; S.err = ""; if (v === "room") S.r = blankR(); if (v === "ticket") S.t = blankT(); scrollTo(0, 0); }
   else if (a === "sos") { S.sos = !S.sos; }
-  else if (a === "book") { S.book = !S.book; }
   else if (a === "again") { S.t = blankT(); S.scr = "ticket"; S.err = ""; scrollTo(0, 0); }
   else if (a === "sendT") { await sendTicket(); return; }
   else if (a === "sendR") { await sendRoom(); return; }
